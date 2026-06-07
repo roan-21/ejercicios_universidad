@@ -1,0 +1,19 @@
+#haciendo pruebas 
+import json
+
+nombre_archivo = "notas.json"
+lista_notas = []
+
+print("==" * 45)
+print("--- registro de notas ---")
+print("--- ingresa las notas del 0 al 20 ---")
+print("==" * 45)
+#pedir al usuario las tres notas 
+for i in range(1, 4):
+    nota = input(f"Ingresa la nota número {i}: ")
+    lista_notas.append(nota)
+
+with open(nombre_archivo, "w") as archivo:
+    json.dump(lista_notas, archivo, indent=4)
+
+print(f"Éxito: Las 3 notas se han guardado en {nombre_archivo}.")
